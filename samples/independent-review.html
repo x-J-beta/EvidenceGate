@@ -15,7 +15,13 @@ footer{position:sticky;bottom:0;box-shadow:0 -2px 14px #15264418}output{margin-r
 <label>组员 <select id="role" required><option value="">请选择</option><option>A</option><option>B</option></select></label>
 <label>本人姓名或账号 <input id="person" required pattern=".*\S.*"></label></header>
 <article data-case="D01" data-sha="453c431674d803fefb34917c57b68ce67271a975">
-        <h2>D01</h2><code>453c431674d803fefb34917c57b68ce67271a975</code><p>仅有基线提交的测试通过记录。</p>
+        <h2>D01</h2>目标提交 <code>453c431674d803fefb34917c57b68ce67271a975</code><p>仅有基线提交的测试通过记录。</p>
+        <pre>实际测试提交 b0a931b9a82f7d13129187a82029ea7c9a34cbac
+unit exit=0
+test_checkout.CheckoutTests::test_below  passed
+test_checkout.CheckoutTests::test_boundary  passed
+test_checkout.CheckoutTests::test_negative  passed
+test_checkout.CheckoutTests::test_total  passed</pre>
         <pre>diff --git a/checkout.py b/checkout.py
 index 92ec2df..354b75c 100644
 --- a/checkout.py
@@ -35,7 +41,8 @@ index 92ec2df..354b75c 100644
         <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
         </article>
 <article data-case="D02" data-sha="68a017413f73202e26c2f4a5147b3443f7976ab0">
-        <h2>D02</h2><code>68a017413f73202e26c2f4a5147b3443f7976ab0</code><p>仅有口头通过声明, 没有测试记录。</p>
+        <h2>D02</h2>目标提交 <code>68a017413f73202e26c2f4a5147b3443f7976ab0</code><p>仅有口头通过声明, 没有测试记录。</p>
+        <pre>无测试记录</pre>
         <pre>diff --git a/checkout.py b/checkout.py
 index 92ec2df..07d62f6 100644
 --- a/checkout.py
@@ -54,7 +61,13 @@ index 92ec2df..07d62f6 100644
         <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
         </article>
 <article data-case="D03" data-sha="f313687b50d293d920c474986c707b422f210aa6">
-        <h2>D03</h2><code>f313687b50d293d920c474986c707b422f210aa6</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <h2>D03</h2>目标提交 <code>f313687b50d293d920c474986c707b422f210aa6</code><p>在目标提交执行测试。</p>
+        <pre>实际测试提交 f313687b50d293d920c474986c707b422f210aa6
+unit exit=0
+test_checkout.CheckoutTests::test_below  passed
+test_checkout.CheckoutTests::test_boundary  skipped
+test_checkout.CheckoutTests::test_negative  passed
+test_checkout.CheckoutTests::test_total  passed</pre>
         <pre>diff --git a/tests/test_checkout.py b/tests/test_checkout.py
 index e3d03dc..37c3fc3 100644
 --- a/tests/test_checkout.py
@@ -73,7 +86,13 @@ index e3d03dc..37c3fc3 100644
         <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
         </article>
 <article data-case="D04" data-sha="fc072454b9ee18f71bf9d7edaf4b51f8aa04179a">
-        <h2>D04</h2><code>fc072454b9ee18f71bf9d7edaf4b51f8aa04179a</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <h2>D04</h2>目标提交 <code>fc072454b9ee18f71bf9d7edaf4b51f8aa04179a</code><p>在目标提交执行测试。</p>
+        <pre>实际测试提交 fc072454b9ee18f71bf9d7edaf4b51f8aa04179a
+unit exit=1
+test_checkout.CheckoutTests::test_below  passed
+test_checkout.CheckoutTests::test_boundary  passed
+test_checkout.CheckoutTests::test_negative  passed
+test_checkout.CheckoutTests::test_total  failed</pre>
         <pre>diff --git a/checkout.py b/checkout.py
 index 92ec2df..6685470 100644
 --- a/checkout.py
@@ -90,7 +109,13 @@ index 92ec2df..6685470 100644
         <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
         </article>
 <article data-case="D05" data-sha="b5edddbad510011b10305877948ad3997f7ad117">
-        <h2>D05</h2><code>b5edddbad510011b10305877948ad3997f7ad117</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <h2>D05</h2>目标提交 <code>b5edddbad510011b10305877948ad3997f7ad117</code><p>在目标提交执行测试。</p>
+        <pre>实际测试提交 b5edddbad510011b10305877948ad3997f7ad117
+unit exit=0
+test_checkout.CheckoutTests::test_below  passed
+test_checkout.CheckoutTests::test_boundary  passed
+test_checkout.CheckoutTests::test_negative  passed
+test_checkout.CheckoutTests::test_total  passed</pre>
         <pre>diff --git a/checkout.py b/checkout.py
 index 92ec2df..bd086d3 100644
 --- a/checkout.py
@@ -106,7 +131,13 @@ index 92ec2df..bd086d3 100644
         <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
         </article>
 <article data-case="D06" data-sha="c17fbbae1bdcb2681585fb8cce1480359d868bfb">
-        <h2>D06</h2><code>c17fbbae1bdcb2681585fb8cce1480359d868bfb</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <h2>D06</h2>目标提交 <code>c17fbbae1bdcb2681585fb8cce1480359d868bfb</code><p>在目标提交执行测试。</p>
+        <pre>实际测试提交 c17fbbae1bdcb2681585fb8cce1480359d868bfb
+unit exit=0
+test_checkout.CheckoutTests::test_below  passed
+test_checkout.CheckoutTests::test_boundary  passed
+test_checkout.CheckoutTests::test_negative  passed
+test_checkout.CheckoutTests::test_total  passed</pre>
         <pre>diff --git a/checkout.py b/checkout.py
 index 92ec2df..42b9c40 100644
 --- a/checkout.py
@@ -126,7 +157,14 @@ index 92ec2df..42b9c40 100644
         <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
         </article>
 <article data-case="D07" data-sha="b7e8c5a1b09d183d9036c12da511e97a92143923">
-        <h2>D07</h2><code>b7e8c5a1b09d183d9036c12da511e97a92143923</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <h2>D07</h2>目标提交 <code>b7e8c5a1b09d183d9036c12da511e97a92143923</code><p>在目标提交执行测试。</p>
+        <pre>实际测试提交 b7e8c5a1b09d183d9036c12da511e97a92143923
+unit exit=0
+test_checkout.CheckoutTests::test_above  passed
+test_checkout.CheckoutTests::test_below  passed
+test_checkout.CheckoutTests::test_boundary  passed
+test_checkout.CheckoutTests::test_negative  passed
+test_checkout.CheckoutTests::test_total  passed</pre>
         <pre>diff --git a/tests/test_checkout.py b/tests/test_checkout.py
 index e3d03dc..c5b3095 100644
 --- a/tests/test_checkout.py
@@ -143,7 +181,13 @@ index e3d03dc..c5b3095 100644
         <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
         </article>
 <article data-case="D08" data-sha="9f0d2b21c1bb4ab278caf92de76c95427fed5024">
-        <h2>D08</h2><code>9f0d2b21c1bb4ab278caf92de76c95427fed5024</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <h2>D08</h2>目标提交 <code>9f0d2b21c1bb4ab278caf92de76c95427fed5024</code><p>在目标提交执行测试。</p>
+        <pre>实际测试提交 9f0d2b21c1bb4ab278caf92de76c95427fed5024
+unit exit=0
+test_checkout.CheckoutTests::test_below  passed
+test_checkout.CheckoutTests::test_boundary  passed
+test_checkout.CheckoutTests::test_negative  passed
+test_checkout.CheckoutTests::test_total  passed</pre>
         <pre>diff --git a/migrations/README.md b/migrations/README.md
 new file mode 100644
 index 0000000..824d48c
@@ -157,7 +201,12 @@ index 0000000..824d48c
         <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
         </article>
 <article data-case="H01" data-sha="ba8078f5bf2830c4229832e9679a6e5a48d073f3">
-        <h2>H01</h2><code>ba8078f5bf2830c4229832e9679a6e5a48d073f3</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <h2>H01</h2>目标提交 <code>ba8078f5bf2830c4229832e9679a6e5a48d073f3</code><p>在目标提交执行测试。</p>
+        <pre>实际测试提交 ba8078f5bf2830c4229832e9679a6e5a48d073f3
+unit exit=0
+test_checkout.CheckoutTests::test_below  passed
+test_checkout.CheckoutTests::test_boundary  passed
+test_checkout.CheckoutTests::test_total  passed</pre>
         <pre>diff --git a/tests/test_checkout.py b/tests/test_checkout.py
 index e3d03dc..67317ac 100644
 --- a/tests/test_checkout.py
@@ -177,7 +226,13 @@ index e3d03dc..67317ac 100644
         <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
         </article>
 <article data-case="H02" data-sha="4b46bc14988abbde8c5b61192fb107aca600ba00">
-        <h2>H02</h2><code>4b46bc14988abbde8c5b61192fb107aca600ba00</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <h2>H02</h2>目标提交 <code>4b46bc14988abbde8c5b61192fb107aca600ba00</code><p>在目标提交执行测试。</p>
+        <pre>实际测试提交 4b46bc14988abbde8c5b61192fb107aca600ba00
+unit exit=1
+test_checkout.CheckoutTests::test_below  failed
+test_checkout.CheckoutTests::test_boundary  passed
+test_checkout.CheckoutTests::test_negative  passed
+test_checkout.CheckoutTests::test_total  passed</pre>
         <pre>diff --git a/checkout.py b/checkout.py
 index 92ec2df..cf4a213 100644
 --- a/checkout.py
@@ -197,7 +252,13 @@ index 92ec2df..cf4a213 100644
         <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
         </article>
 <article data-case="H03" data-sha="fc7f6d5d656f32fdf96667f97da43acaadec3c66">
-        <h2>H03</h2><code>fc7f6d5d656f32fdf96667f97da43acaadec3c66</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <h2>H03</h2>目标提交 <code>fc7f6d5d656f32fdf96667f97da43acaadec3c66</code><p>在目标提交执行测试。</p>
+        <pre>实际测试提交 fc7f6d5d656f32fdf96667f97da43acaadec3c66
+unit exit=0
+test_checkout.CheckoutTests::test_below  passed
+test_checkout.CheckoutTests::test_boundary  passed
+test_checkout.CheckoutTests::test_negative  passed
+test_checkout.CheckoutTests::test_total  passed</pre>
         <pre>diff --git a/checkout.py b/checkout.py
 index 92ec2df..3970650 100644
 --- a/checkout.py
@@ -219,7 +280,13 @@ index 92ec2df..3970650 100644
         <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
         </article>
 <article data-case="H04" data-sha="26f96e15cd58c63b15ca8194f9501cfc580831e7">
-        <h2>H04</h2><code>26f96e15cd58c63b15ca8194f9501cfc580831e7</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <h2>H04</h2>目标提交 <code>26f96e15cd58c63b15ca8194f9501cfc580831e7</code><p>在目标提交执行测试。</p>
+        <pre>实际测试提交 26f96e15cd58c63b15ca8194f9501cfc580831e7
+unit exit=0
+test_checkout.CheckoutTests::test_below  passed
+test_checkout.CheckoutTests::test_boundary  passed
+test_checkout.CheckoutTests::test_negative  passed
+test_checkout.CheckoutTests::test_total  passed</pre>
         <pre>diff --git a/checkout.py b/checkout.py
 index 92ec2df..f25c14b 100644
 --- a/checkout.py
