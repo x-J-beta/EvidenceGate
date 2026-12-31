@@ -1,0 +1,8 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "rule_version": "1.0.0",
+  "timeout_seconds": 120,
+  "command": "python -m experiments.run --review-mode live --output results/live --agent codex exec --ephemeral --ignore-user-config --skip-git-repo-check --no-subagents --no-read-memories --sandbox read-only --web-search disabled -m gpt-6.3-astra --effort medium -"
+}

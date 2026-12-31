@@ -1,0 +1,8 @@
+{
+  "status": "BLOCK",
+  "source": "baseline exit-code/claim-only",
+  "actual_test_sha": "4b46bc14988abbde8c5b61192fb107aca600ba00",
+  "exit_code": 1,
+  "review_exit": 0,
+  "reason": "Uses test process exit code only"
+}

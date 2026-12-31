@@ -1,0 +1,10 @@
+diff --git a/tests/test_checkout.py b/tests/test_checkout.py
+index e3d03dc..c5b3095 100644
+--- a/tests/test_checkout.py
++++ b/tests/test_checkout.py
+@@ -11,3 +11,5 @@ class CheckoutTests(unittest.TestCase):
+             shipping(-1)
+     def test_total(self):
+         self.assertEqual(total(25), 33)
++    def test_above(self):
++        self.assertEqual(shipping(101), 0)

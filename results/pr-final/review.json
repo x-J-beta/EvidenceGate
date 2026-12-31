@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "run_id": "local-pr1-64c4acd",
+  "base_sha": "163a81cabfd2ef80b4cea8195e5ff7f5c0696a83",
+  "head_sha": "64c4acd8b22bfc5e7ef587f11e0df4babcab082c",
+  "rule_version": "1.0.0",
+  "status": "completed",
+  "requires_human_review": false,
+  "findings": []
+}

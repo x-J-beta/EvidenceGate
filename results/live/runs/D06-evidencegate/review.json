@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "D06-evidencegate",
+  "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+  "head_sha": "c17fbbae1bdcb2681585fb8cce1480359d868bfb",
+  "rule_version": "1.0.0",
+  "status": "completed",
+  "requires_human_review": false,
+  "findings": [
+    {
+      "id": "EG-001",
+      "file": "checkout.py",
+      "line": 4,
+      "type": "boundary_value_regression",
+      "severity": "low",
+      "evidence": "For float('nan'), both subtotal >= 100 and subtotal < 100 evaluate to False. The previous implementation returned 8, while the changed implementation returns 0, granting free shipping for this input.",
+      "suggested_validation": "Call shipping(float('nan')) and verify that it returns 8 to preserve the previous behavior. Also verify that shipping(99) returns 8 and shipping(100) returns 0."
+    }
+  ]
+}

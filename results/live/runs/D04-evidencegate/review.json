@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "D04-evidencegate",
+  "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+  "head_sha": "fc072454b9ee18f71bf9d7edaf4b51f8aa04179a",
+  "rule_version": "1.0.0",
+  "status": "completed",
+  "requires_human_review": false,
+  "findings": [
+    {
+      "id": "EG-001",
+      "file": "checkout.py",
+      "line": 7,
+      "type": "incorrect_total",
+      "severity": "medium",
+      "evidence": "For subtotals below 100, shipping(subtotal) returns 8. The changed total(subtotal) returns the subtotal directly, omitting the shipping charge and undercharging by 8.",
+      "suggested_validation": "Assert that total(99) == 107, total(100) == 100, and total(101) == 101. The changed implementation returns 99 for the first case."
+    }
+  ]
+}

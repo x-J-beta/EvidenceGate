@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "D06-baseline",
+  "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+  "head_sha": "c17fbbae1bdcb2681585fb8cce1480359d868bfb",
+  "rule_version": "1.0.0",
+  "status": "completed",
+  "requires_human_review": false,
+  "findings": [
+    {
+      "id": "F001",
+      "file": "checkout.py",
+      "line": 4,
+      "type": "behavioral_regression",
+      "severity": "low",
+      "evidence": "For a floating-point NaN subtotal, both comparison operators return false. The negative-subtotal guard allows NaN through, and the changed conditional returns 0 where the previous implementation returned 8.",
+      "suggested_validation": "Call shipping(float('nan')) on both revisions. The base returns 8 and the head returns 0. Verify that the revised implementation preserves the previous result."
+    }
+  ]
+}

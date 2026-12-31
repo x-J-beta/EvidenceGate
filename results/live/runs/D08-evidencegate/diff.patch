@@ -1,0 +1,7 @@
+diff --git a/migrations/README.md b/migrations/README.md
+new file mode 100644
+index 0000000..824d48c
+--- /dev/null
++++ b/migrations/README.md
+@@ -0,0 +1 @@
++Documentation only: no database schema change.

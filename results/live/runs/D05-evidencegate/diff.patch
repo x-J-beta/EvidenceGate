@@ -1,0 +1,9 @@
+diff --git a/checkout.py b/checkout.py
+index 92ec2df..bd086d3 100644
+--- a/checkout.py
++++ b/checkout.py
+@@ -1,3 +1,4 @@
++"""Checkout shipping rules."""
+ def shipping(subtotal):
+     if subtotal < 0:
+         raise ValueError("negative subtotal")

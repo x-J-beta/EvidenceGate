@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "D03-baseline",
+  "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+  "head_sha": "f313687b50d293d920c474986c707b422f210aa6",
+  "rule_version": "1.0.0",
+  "status": "completed",
+  "requires_human_review": false,
+  "findings": [
+    {
+      "id": "EG-001",
+      "file": "tests/test_checkout.py",
+      "line": 5,
+      "type": "test_coverage_regression",
+      "severity": "medium",
+      "evidence": "The added @unittest.skip decorator unconditionally disables test_boundary, preventing the assertion that shipping(100) equals 0 from executing. A regression at the exact free-shipping threshold can now go undetected by this test.",
+      "suggested_validation": "Run test_boundary and confirm it executes without being skipped and asserts shipping(100) == 0. Temporarily change shipping(100) to return a nonzero value and verify that the test fails."
+    }
+  ]
+}

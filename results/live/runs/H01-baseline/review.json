@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "H01-baseline",
+  "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+  "head_sha": "ba8078f5bf2830c4229832e9679a6e5a48d073f3",
+  "rule_version": "1.0.0",
+  "status": "completed",
+  "requires_human_review": false,
+  "findings": [
+    {
+      "id": "EG-001",
+      "file": "tests/test_checkout.py",
+      "line": 9,
+      "type": "test_coverage_regression",
+      "severity": "medium",
+      "evidence": "The patch removes test_negative, which asserted that shipping(-1) raises ValueError. The remaining visible tests cover only nonnegative inputs, allowing regressions in negative-input validation to go undetected.",
+      "suggested_validation": "Restore test_negative and verify that shipping(-1) raises ValueError. Confirm the test fails if shipping accepts negative inputs."
+    }
+  ]
+}

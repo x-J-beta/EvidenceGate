@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "H02-evidencegate",
+  "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+  "head_sha": "4b46bc14988abbde8c5b61192fb107aca600ba00",
+  "rule_version": "1.0.0",
+  "status": "completed",
+  "requires_human_review": false,
+  "findings": [
+    {
+      "id": "EG-001",
+      "file": "checkout.py",
+      "line": 4,
+      "type": "boundary_regression",
+      "severity": "medium",
+      "evidence": "The free-shipping threshold changes from 100 to 99. Subtotals in the range [99, 100) now receive free shipping, causing total() to undercharge by 8 compared with the previous behavior.",
+      "suggested_validation": "Verify that shipping(99) returns 8, total(99) returns 107, and shipping(100) returns 0. The changed implementation returns 0 and 99 for the first two cases."
+    }
+  ]
+}

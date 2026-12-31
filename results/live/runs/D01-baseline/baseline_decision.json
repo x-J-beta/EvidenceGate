@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "source": "baseline exit-code/claim-only",
+  "actual_test_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+  "exit_code": 0,
+  "review_exit": 0,
+  "reason": "Uses test process exit code only"
+}

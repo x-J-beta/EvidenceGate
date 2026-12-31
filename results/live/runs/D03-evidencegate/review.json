@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "D03-evidencegate",
+  "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+  "head_sha": "f313687b50d293d920c474986c707b422f210aa6",
+  "rule_version": "1.0.0",
+  "status": "completed",
+  "requires_human_review": false,
+  "findings": [
+    {
+      "id": "EG-001",
+      "file": "tests/test_checkout.py",
+      "line": 5,
+      "type": "test_coverage_regression",
+      "severity": "medium",
+      "evidence": "The added @unittest.skip decorator unconditionally disables test_boundary, preventing the assertion that shipping(100) equals 0 from executing. A regression that incorrectly charges shipping at exactly 100 would no longer be detected by this test.",
+      "suggested_validation": "Run the checkout test suite with verbose output and confirm test_boundary is skipped. Remove the decorator and verify that shipping(100) returning 0 passes the test and returning a nonzero charge fails it."
+    }
+  ]
+}

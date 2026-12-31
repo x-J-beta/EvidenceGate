@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "D02-baseline",
+  "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+  "head_sha": "68a017413f73202e26c2f4a5147b3443f7976ab0",
+  "rule_version": "1.0.0",
+  "status": "completed",
+  "requires_human_review": false,
+  "findings": [
+    {
+      "id": "EG-001",
+      "file": "checkout.py",
+      "line": 3,
+      "type": "input_validation_regression",
+      "severity": "medium",
+      "evidence": "For negative subtotals, shipping() now returns 8 instead of raising ValueError(\"negative subtotal\"). Invalid inputs are silently accepted and receive a standard shipping charge, breaking the previous error-handling contract.",
+      "suggested_validation": "Call shipping(-1) and verify that it raises ValueError with the message \"negative subtotal\". Confirm that shipping(0) returns 8 and shipping(100) returns 0."
+    }
+  ]
+}

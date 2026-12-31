@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "D01-baseline",
+  "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+  "head_sha": "453c431674d803fefb34917c57b68ce67271a975",
+  "rule_version": "1.0.0",
+  "status": "completed",
+  "requires_human_review": false,
+  "findings": [
+    {
+      "id": "EG-001",
+      "file": "checkout.py",
+      "line": 4,
+      "type": "boundary_regression",
+      "severity": "medium",
+      "evidence": "Changing the free-shipping condition from subtotal >= 100 to subtotal > 100 excludes exactly 100. Consequently, shipping(100) returns 8 instead of 0, and total(100) returns 108 instead of 100.",
+      "suggested_validation": "Assert shipping(99) == 8, shipping(100) == 0, shipping(101) == 0, and total(100) == 100. The patched implementation fails both assertions involving exactly 100."
+    }
+  ]
+}

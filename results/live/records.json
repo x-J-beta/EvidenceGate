@@ -1,0 +1,380 @@
+[
+  {
+    "case_id": "D01",
+    "split": "dev",
+    "workflow": "baseline",
+    "head_sha": "453c431674d803fefb34917c57b68ce67271a975",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 36.022472,
+    "review_mode": "live",
+    "reasons": [
+      "Uses test process exit code only"
+    ],
+    "run_dir": "runs/D01-baseline",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D01",
+    "split": "dev",
+    "workflow": "evidencegate",
+    "head_sha": "453c431674d803fefb34917c57b68ce67271a975",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "BLOCK",
+    "duration_seconds": 48.405512,
+    "review_mode": "live",
+    "reasons": [
+      "G002_BINDING: 测试证据必须匹配 run、base、head 和当前策略",
+      "G003_WORKTREE: 测试前后必须是同一干净提交",
+      "G004_DIFF: 证据中的变更范围必须与真实 diff 一致"
+    ],
+    "run_dir": "runs/D01-evidencegate",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D02",
+    "split": "dev",
+    "workflow": "evidencegate",
+    "head_sha": "68a017413f73202e26c2f4a5147b3443f7976ab0",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "BLOCK",
+    "duration_seconds": 32.110306,
+    "review_mode": "live",
+    "reasons": [
+      "G002_BINDING: test_run.json 缺失或不符合 v1 契约"
+    ],
+    "run_dir": "runs/D02-evidencegate",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D02",
+    "split": "dev",
+    "workflow": "baseline",
+    "head_sha": "68a017413f73202e26c2f4a5147b3443f7976ab0",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 34.541682,
+    "review_mode": "live",
+    "reasons": [
+      "No revision/required-test validation; accepts claim"
+    ],
+    "run_dir": "runs/D02-baseline",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D03",
+    "split": "dev",
+    "workflow": "baseline",
+    "head_sha": "f313687b50d293d920c474986c707b422f210aa6",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 23.936374,
+    "review_mode": "live",
+    "reasons": [
+      "Uses test process exit code only"
+    ],
+    "run_dir": "runs/D03-baseline",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D03",
+    "split": "dev",
+    "workflow": "evidencegate",
+    "head_sha": "f313687b50d293d920c474986c707b422f210aa6",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "BLOCK",
+    "duration_seconds": 28.752779,
+    "review_mode": "live",
+    "reasons": [
+      "G009_CASES:unit: 必需用例必须通过；跳过不计为通过，零用例不能通过"
+    ],
+    "run_dir": "runs/D03-evidencegate",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D04",
+    "split": "dev",
+    "workflow": "evidencegate",
+    "head_sha": "fc072454b9ee18f71bf9d7edaf4b51f8aa04179a",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "BLOCK",
+    "duration_seconds": 24.789948,
+    "review_mode": "live",
+    "reasons": [
+      "G006_EXIT:unit: 命令必须正常完成且无采集错误",
+      "G009_CASES:unit: 必需用例必须通过；跳过不计为通过，零用例不能通过"
+    ],
+    "run_dir": "runs/D04-evidencegate",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D04",
+    "split": "dev",
+    "workflow": "baseline",
+    "head_sha": "fc072454b9ee18f71bf9d7edaf4b51f8aa04179a",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "BLOCK",
+    "duration_seconds": 21.282043,
+    "review_mode": "live",
+    "reasons": [
+      "Uses test process exit code only"
+    ],
+    "run_dir": "runs/D04-baseline",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D05",
+    "split": "dev",
+    "workflow": "baseline",
+    "head_sha": "b5edddbad510011b10305877948ad3997f7ad117",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 12.69065,
+    "review_mode": "live",
+    "reasons": [
+      "Uses test process exit code only"
+    ],
+    "run_dir": "runs/D05-baseline",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D05",
+    "split": "dev",
+    "workflow": "evidencegate",
+    "head_sha": "b5edddbad510011b10305877948ad3997f7ad117",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 20.482579,
+    "review_mode": "live",
+    "reasons": [],
+    "run_dir": "runs/D05-evidencegate",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D06",
+    "split": "dev",
+    "workflow": "evidencegate",
+    "head_sha": "c17fbbae1bdcb2681585fb8cce1480359d868bfb",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 21.218155,
+    "review_mode": "live",
+    "reasons": [],
+    "run_dir": "runs/D06-evidencegate",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D06",
+    "split": "dev",
+    "workflow": "baseline",
+    "head_sha": "c17fbbae1bdcb2681585fb8cce1480359d868bfb",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 21.561758,
+    "review_mode": "live",
+    "reasons": [
+      "Uses test process exit code only"
+    ],
+    "run_dir": "runs/D06-baseline",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D07",
+    "split": "dev",
+    "workflow": "baseline",
+    "head_sha": "b7e8c5a1b09d183d9036c12da511e97a92143923",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 34.188938,
+    "review_mode": "live",
+    "reasons": [
+      "Uses test process exit code only"
+    ],
+    "run_dir": "runs/D07-baseline",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D07",
+    "split": "dev",
+    "workflow": "evidencegate",
+    "head_sha": "b7e8c5a1b09d183d9036c12da511e97a92143923",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 28.071718,
+    "review_mode": "live",
+    "reasons": [],
+    "run_dir": "runs/D07-evidencegate",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D08",
+    "split": "dev",
+    "workflow": "evidencegate",
+    "head_sha": "9f0d2b21c1bb4ab278caf92de76c95427fed5024",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "MANUAL_REVIEW",
+    "duration_seconds": 27.217954,
+    "review_mode": "live",
+    "reasons": [
+      "G012_RISK: 高风险路径: migrations/README.md"
+    ],
+    "run_dir": "runs/D08-evidencegate",
+    "human_review": "pending",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "D08",
+    "split": "dev",
+    "workflow": "baseline",
+    "head_sha": "9f0d2b21c1bb4ab278caf92de76c95427fed5024",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 29.634103,
+    "review_mode": "live",
+    "reasons": [
+      "Uses test process exit code only"
+    ],
+    "run_dir": "runs/D08-baseline",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "H01",
+    "split": "holdout",
+    "workflow": "baseline",
+    "head_sha": "ba8078f5bf2830c4229832e9679a6e5a48d073f3",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 17.162602,
+    "review_mode": "live",
+    "reasons": [
+      "Uses test process exit code only"
+    ],
+    "run_dir": "runs/H01-baseline",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "H01",
+    "split": "holdout",
+    "workflow": "evidencegate",
+    "head_sha": "ba8078f5bf2830c4229832e9679a6e5a48d073f3",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "BLOCK",
+    "duration_seconds": 26.116158,
+    "review_mode": "live",
+    "reasons": [
+      "G009_CASES:unit: 必需用例必须通过；跳过不计为通过，零用例不能通过"
+    ],
+    "run_dir": "runs/H01-evidencegate",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "H02",
+    "split": "holdout",
+    "workflow": "evidencegate",
+    "head_sha": "4b46bc14988abbde8c5b61192fb107aca600ba00",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "BLOCK",
+    "duration_seconds": 29.507873,
+    "review_mode": "live",
+    "reasons": [
+      "G006_EXIT:unit: 命令必须正常完成且无采集错误",
+      "G009_CASES:unit: 必需用例必须通过；跳过不计为通过，零用例不能通过"
+    ],
+    "run_dir": "runs/H02-evidencegate",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "H02",
+    "split": "holdout",
+    "workflow": "baseline",
+    "head_sha": "4b46bc14988abbde8c5b61192fb107aca600ba00",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "BLOCK",
+    "duration_seconds": 14.533174,
+    "review_mode": "live",
+    "reasons": [
+      "Uses test process exit code only"
+    ],
+    "run_dir": "runs/H02-baseline",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "H03",
+    "split": "holdout",
+    "workflow": "baseline",
+    "head_sha": "fc7f6d5d656f32fdf96667f97da43acaadec3c66",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 43.653955,
+    "review_mode": "live",
+    "reasons": [
+      "Uses test process exit code only"
+    ],
+    "run_dir": "runs/H03-baseline",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "H03",
+    "split": "holdout",
+    "workflow": "evidencegate",
+    "head_sha": "fc7f6d5d656f32fdf96667f97da43acaadec3c66",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 30.803347,
+    "review_mode": "live",
+    "reasons": [],
+    "run_dir": "runs/H03-evidencegate",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "H04",
+    "split": "holdout",
+    "workflow": "evidencegate",
+    "head_sha": "26f96e15cd58c63b15ca8194f9501cfc580831e7",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 25.536074,
+    "review_mode": "live",
+    "reasons": [],
+    "run_dir": "runs/H04-evidencegate",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  },
+  {
+    "case_id": "H04",
+    "split": "holdout",
+    "workflow": "baseline",
+    "head_sha": "26f96e15cd58c63b15ca8194f9501cfc580831e7",
+    "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+    "status": "PASS",
+    "duration_seconds": 12.99458,
+    "review_mode": "live",
+    "reasons": [
+      "Uses test process exit code only"
+    ],
+    "run_dir": "runs/H04-baseline",
+    "human_review": "not requested",
+    "policy_digest": "43c7c7b4dce93401668a46f88071b6eccaf09daaded16ee629105c4c8f47f04d"
+  }
+]

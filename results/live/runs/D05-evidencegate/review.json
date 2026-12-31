@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "run_id": "D05-evidencegate",
+  "base_sha": "b0a931b9a82f7d13129187a82029ea7c9a34cbac",
+  "head_sha": "b5edddbad510011b10305877948ad3997f7ad117",
+  "rule_version": "1.0.0",
+  "status": "completed",
+  "requires_human_review": false,
+  "findings": []
+}

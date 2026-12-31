@@ -5,6 +5,8 @@
 
 EvidenceGate 把代码审查意见和测试执行记录关联到同一次运行、同一个提交。门禁检查必需用例是否实际通过, 并保留 PASS、BLOCK 或 MANUAL_REVIEW 的理由。
 
+查看 [在线配对实验及 CI 记录](results/live/README.md)。12 个变更分别跑两条流程, 共 24 次在线审查。公开版保留每次的补丁、审查结论和判定摘要, 完整本机日志由项目组保管。
+
 | 模块 | 主要输入 | 输出 |
 | --- | --- | --- |
 | [A 审查](review/README.md) | context.json 和 diff.patch | review.json |
