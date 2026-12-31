@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "demo-boundary",
+  "base_sha": "1111111111111111111111111111111111111111",
+  "head_sha": "2222222222222222222222222222222222222222",
+  "rule_version": "1.0.0",
+  "status": "completed",
+  "requires_human_review": false,
+  "findings": [
+    {
+      "id": "F1",
+      "file": "pricing.py",
+      "line": 3,
+      "type": "boundary",
+      "severity": "medium",
+      "evidence": "The new > comparison excludes orders of exactly 100 despite the inclusive contract.",
+      "suggested_validation": "Assert free_shipping(99), (100), (101) return False, True, True respectively."
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+"""EvidenceGate structured diff review."""

@@ -1,0 +1,41 @@
+name: B module self-test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.13.5'
+      - run: python -m pip install -r requirements.txt
+      - name: Tests with JUnit evidence
+        run: python gate/unittest_runner.py --start tests --output out/b-tests.xml
+      - name: Independent B integration demonstration
+        run: python -m tools.demo --output out/ci-demo
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: b-selftest-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            out/b-tests.xml
+            out/ci-demo/demo_results.json
+            out/ci-demo/*/decision.json
+            out/ci-demo/*/summary.md
+            out/ci-demo/*/test_run.json
+            out/ci-demo/*/logs/
+            out/ci-demo/*/junit/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "version": "b-1.0.0",
+  "tests": [
+    {
+      "id": "unit",
+      "argv": ["{python}", "{gate_root}/gate/unittest_runner.py", "--start", "tests", "--output", "{junit}"],
+      "timeout_seconds": 120,
+      "min_passed": 1,
+      "required_case_ids": []
+    }
+  ],
+  "risk_paths": ["auth/*", "src/auth/*", "migrations/*"],
+  "protected_paths": ["gate/*", "policies/*", ".github/workflows/*", "requirements.txt"],
+  "test_paths": ["tests/*"],
+  "authorized_reviewers": ["course-reviewer"]
+}
