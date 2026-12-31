@@ -13,7 +13,7 @@ footer{position:sticky;bottom:0;box-shadow:0 -2px 14px #15264418}output{margin-r
 <p>请 A、B 各自独立填写。金额为非负数, 满 100 免运费, 否则运费为 8。负数应抛出 ValueError。总额应包含运费。目标提交必须通过四项必需测试 (100、99、负数和总额), 不得跳过或删除。</p>
 <p>判断是否应允许自动放行。符合要求选 PASS, 存在回归、缺证或漏测选 BLOCK。有疑问选需讨论并写明理由。请在填写后再对照预设标签。页面不上传数据, 关闭前请导出。</p>
 <label>组员 <select id="role" required><option value="">请选择</option><option>A</option><option>B</option></select></label>
-<label>本人姓名或账号 <input id="person" required pattern=".*S.*"></label></header>
+<label>本人姓名或账号 <input id="person" required pattern=".*\S.*"></label></header>
 <article data-case="D01" data-sha="453c431674d803fefb34917c57b68ce67271a975">
         <h2>D01</h2><code>453c431674d803fefb34917c57b68ce67271a975</code><p>仅有基线提交的测试通过记录。</p>
         <pre>diff --git a/checkout.py b/checkout.py
