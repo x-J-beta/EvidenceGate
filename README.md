@@ -31,3 +31,7 @@ python -m reports.build --input rerun
 配对实验使用 samples/policy.json 和 samples/target.bundle。PR 工作流从基线读取审查代码和 policies/default.json, 在目标提交执行测试。公共 runner 没有配置模型凭据, 审查未完成时需人工复核。不要把密钥传给 PR 代码。
 
 实验的原始运行日志含本机路径, 本仓库提供复现代码和样例。组员复核记录由复核者本人填写。
+
+## 独立复核
+
+下载 [复核表](samples/independent-review.html) 后在浏览器中打开。A、B 分别阅读 12 个补丁, 独立填写判断和理由, 导出 peer-A.json 或 peer-B.json。表单不显示预设标签, 也不上传填写内容。请将结果交给组内负责人汇总, 避免将个人信息提交到公开仓库。
