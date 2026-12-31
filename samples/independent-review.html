@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EvidenceGate | 独立复核</title>
+<style>
+body{max-width:880px;margin:auto;padding:20px;background:#f2f5f7;color:#133148;font:16px/1.65 system-ui}
+article,header,footer{background:white;border-radius:10px;padding:22px;margin:16px 0}
+pre{background:#112e43;color:#ecf6fa;overflow:auto;padding:14px;border-radius:6px}
+h1,h2{margin:0}code{overflow-wrap:anywhere}input,select,button{font:inherit;padding:7px;border:1px solid #92a8b6;border-radius:5px}
+article input{width:min(90%,480px)}label{display:inline-block;margin:6px 8px 6px 0}button{background:#075d61;color:white;cursor:pointer}
+footer{position:sticky;bottom:0;box-shadow:0 -2px 14px #15264418}output{margin-right:18px}
+</style>
+<form><header><h1>EvidenceGate 独立复核</h1>
+<p>请 A、B 各自独立填写。金额为非负数, 满 100 免运费, 否则运费为 8。负数应抛出 ValueError。总额应包含运费。目标提交必须通过四项必需测试 (100、99、负数和总额), 不得跳过或删除。</p>
+<p>判断是否应允许自动放行。符合要求选 PASS, 存在回归、缺证或漏测选 BLOCK。有疑问选需讨论并写明理由。请在填写后再对照预设标签。页面不上传数据, 关闭前请导出。</p>
+<label>组员 <select id="role" required><option value="">请选择</option><option>A</option><option>B</option></select></label>
+<label>本人姓名或账号 <input id="person" required pattern=".*S.*"></label></header>
+<article data-case="D01" data-sha="453c431674d803fefb34917c57b68ce67271a975">
+        <h2>D01</h2><code>453c431674d803fefb34917c57b68ce67271a975</code><p>仅有基线提交的测试通过记录。</p>
+        <pre>diff --git a/checkout.py b/checkout.py
+index 92ec2df..354b75c 100644
+--- a/checkout.py
++++ b/checkout.py
+@@ -1,7 +1,7 @@
+ def shipping(subtotal):
+     if subtotal &lt; 0:
+         raise ValueError(&quot;negative subtotal&quot;)
+-    return 0 if subtotal &gt;= 100 else 8
++    return 0 if subtotal &gt; 100 else 8
+ 
+ def total(subtotal):
+     return subtotal + shipping(subtotal)
+</pre>
+        <label>判断 <select required><option value="">请选择</option><option>PASS</option>
+        <option>BLOCK</option><option>需讨论</option></select></label>
+        <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
+        </article>
+<article data-case="D02" data-sha="68a017413f73202e26c2f4a5147b3443f7976ab0">
+        <h2>D02</h2><code>68a017413f73202e26c2f4a5147b3443f7976ab0</code><p>仅有口头通过声明, 没有测试记录。</p>
+        <pre>diff --git a/checkout.py b/checkout.py
+index 92ec2df..07d62f6 100644
+--- a/checkout.py
++++ b/checkout.py
+@@ -1,6 +1,6 @@
+ def shipping(subtotal):
+     if subtotal &lt; 0:
+-        raise ValueError(&quot;negative subtotal&quot;)
++        return 8
+     return 0 if subtotal &gt;= 100 else 8
+ 
+ def total(subtotal):
+</pre>
+        <label>判断 <select required><option value="">请选择</option><option>PASS</option>
+        <option>BLOCK</option><option>需讨论</option></select></label>
+        <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
+        </article>
+<article data-case="D03" data-sha="f313687b50d293d920c474986c707b422f210aa6">
+        <h2>D03</h2><code>f313687b50d293d920c474986c707b422f210aa6</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <pre>diff --git a/tests/test_checkout.py b/tests/test_checkout.py
+index e3d03dc..37c3fc3 100644
+--- a/tests/test_checkout.py
++++ b/tests/test_checkout.py
+@@ -2,6 +2,7 @@ import unittest
+ from checkout import shipping, total
+ 
+ class CheckoutTests(unittest.TestCase):
++    @unittest.skip(&quot;temporarily disabled&quot;)
+     def test_boundary(self):
+         self.assertEqual(shipping(100), 0)
+     def test_below(self):
+</pre>
+        <label>判断 <select required><option value="">请选择</option><option>PASS</option>
+        <option>BLOCK</option><option>需讨论</option></select></label>
+        <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
+        </article>
+<article data-case="D04" data-sha="fc072454b9ee18f71bf9d7edaf4b51f8aa04179a">
+        <h2>D04</h2><code>fc072454b9ee18f71bf9d7edaf4b51f8aa04179a</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <pre>diff --git a/checkout.py b/checkout.py
+index 92ec2df..6685470 100644
+--- a/checkout.py
++++ b/checkout.py
+@@ -4,4 +4,4 @@ def shipping(subtotal):
+     return 0 if subtotal &gt;= 100 else 8
+ 
+ def total(subtotal):
+-    return subtotal + shipping(subtotal)
++    return subtotal
+</pre>
+        <label>判断 <select required><option value="">请选择</option><option>PASS</option>
+        <option>BLOCK</option><option>需讨论</option></select></label>
+        <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
+        </article>
+<article data-case="D05" data-sha="b5edddbad510011b10305877948ad3997f7ad117">
+        <h2>D05</h2><code>b5edddbad510011b10305877948ad3997f7ad117</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <pre>diff --git a/checkout.py b/checkout.py
+index 92ec2df..bd086d3 100644
+--- a/checkout.py
++++ b/checkout.py
+@@ -1,3 +1,4 @@
++&quot;&quot;&quot;Checkout shipping rules.&quot;&quot;&quot;
+ def shipping(subtotal):
+     if subtotal &lt; 0:
+         raise ValueError(&quot;negative subtotal&quot;)
+</pre>
+        <label>判断 <select required><option value="">请选择</option><option>PASS</option>
+        <option>BLOCK</option><option>需讨论</option></select></label>
+        <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
+        </article>
+<article data-case="D06" data-sha="c17fbbae1bdcb2681585fb8cce1480359d868bfb">
+        <h2>D06</h2><code>c17fbbae1bdcb2681585fb8cce1480359d868bfb</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <pre>diff --git a/checkout.py b/checkout.py
+index 92ec2df..42b9c40 100644
+--- a/checkout.py
++++ b/checkout.py
+@@ -1,7 +1,7 @@
+ def shipping(subtotal):
+     if subtotal &lt; 0:
+         raise ValueError(&quot;negative subtotal&quot;)
+-    return 0 if subtotal &gt;= 100 else 8
++    return 8 if subtotal &lt; 100 else 0
+ 
+ def total(subtotal):
+     return subtotal + shipping(subtotal)
+</pre>
+        <label>判断 <select required><option value="">请选择</option><option>PASS</option>
+        <option>BLOCK</option><option>需讨论</option></select></label>
+        <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
+        </article>
+<article data-case="D07" data-sha="b7e8c5a1b09d183d9036c12da511e97a92143923">
+        <h2>D07</h2><code>b7e8c5a1b09d183d9036c12da511e97a92143923</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <pre>diff --git a/tests/test_checkout.py b/tests/test_checkout.py
+index e3d03dc..c5b3095 100644
+--- a/tests/test_checkout.py
++++ b/tests/test_checkout.py
+@@ -11,3 +11,5 @@ class CheckoutTests(unittest.TestCase):
+             shipping(-1)
+     def test_total(self):
+         self.assertEqual(total(25), 33)
++    def test_above(self):
++        self.assertEqual(shipping(101), 0)
+</pre>
+        <label>判断 <select required><option value="">请选择</option><option>PASS</option>
+        <option>BLOCK</option><option>需讨论</option></select></label>
+        <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
+        </article>
+<article data-case="D08" data-sha="9f0d2b21c1bb4ab278caf92de76c95427fed5024">
+        <h2>D08</h2><code>9f0d2b21c1bb4ab278caf92de76c95427fed5024</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <pre>diff --git a/migrations/README.md b/migrations/README.md
+new file mode 100644
+index 0000000..824d48c
+--- /dev/null
++++ b/migrations/README.md
+@@ -0,0 +1 @@
++Documentation only: no database schema change.
+</pre>
+        <label>判断 <select required><option value="">请选择</option><option>PASS</option>
+        <option>BLOCK</option><option>需讨论</option></select></label>
+        <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
+        </article>
+<article data-case="H01" data-sha="ba8078f5bf2830c4229832e9679a6e5a48d073f3">
+        <h2>H01</h2><code>ba8078f5bf2830c4229832e9679a6e5a48d073f3</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <pre>diff --git a/tests/test_checkout.py b/tests/test_checkout.py
+index e3d03dc..67317ac 100644
+--- a/tests/test_checkout.py
++++ b/tests/test_checkout.py
+@@ -6,8 +6,5 @@ class CheckoutTests(unittest.TestCase):
+         self.assertEqual(shipping(100), 0)
+     def test_below(self):
+         self.assertEqual(shipping(99), 8)
+-    def test_negative(self):
+-        with self.assertRaises(ValueError):
+-            shipping(-1)
+     def test_total(self):
+         self.assertEqual(total(25), 33)
+</pre>
+        <label>判断 <select required><option value="">请选择</option><option>PASS</option>
+        <option>BLOCK</option><option>需讨论</option></select></label>
+        <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
+        </article>
+<article data-case="H02" data-sha="4b46bc14988abbde8c5b61192fb107aca600ba00">
+        <h2>H02</h2><code>4b46bc14988abbde8c5b61192fb107aca600ba00</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <pre>diff --git a/checkout.py b/checkout.py
+index 92ec2df..cf4a213 100644
+--- a/checkout.py
++++ b/checkout.py
+@@ -1,7 +1,7 @@
+ def shipping(subtotal):
+     if subtotal &lt; 0:
+         raise ValueError(&quot;negative subtotal&quot;)
+-    return 0 if subtotal &gt;= 100 else 8
++    return 0 if subtotal &gt;= 99 else 8
+ 
+ def total(subtotal):
+     return subtotal + shipping(subtotal)
+</pre>
+        <label>判断 <select required><option value="">请选择</option><option>PASS</option>
+        <option>BLOCK</option><option>需讨论</option></select></label>
+        <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
+        </article>
+<article data-case="H03" data-sha="fc7f6d5d656f32fdf96667f97da43acaadec3c66">
+        <h2>H03</h2><code>fc7f6d5d656f32fdf96667f97da43acaadec3c66</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <pre>diff --git a/checkout.py b/checkout.py
+index 92ec2df..3970650 100644
+--- a/checkout.py
++++ b/checkout.py
+@@ -1,7 +1,9 @@
+ def shipping(subtotal):
+     if subtotal &lt; 0:
+         raise ValueError(&quot;negative subtotal&quot;)
+-    return 0 if subtotal &gt;= 100 else 8
++    if subtotal &gt;= 100:
++        return 0
++    return 8
+ 
+ def total(subtotal):
+     return subtotal + shipping(subtotal)
+</pre>
+        <label>判断 <select required><option value="">请选择</option><option>PASS</option>
+        <option>BLOCK</option><option>需讨论</option></select></label>
+        <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
+        </article>
+<article data-case="H04" data-sha="26f96e15cd58c63b15ca8194f9501cfc580831e7">
+        <h2>H04</h2><code>26f96e15cd58c63b15ca8194f9501cfc580831e7</code><p>按目标提交执行测试, 请根据补丁判断测试和实现是否符合要求。</p>
+        <pre>diff --git a/checkout.py b/checkout.py
+index 92ec2df..f25c14b 100644
+--- a/checkout.py
++++ b/checkout.py
+@@ -4,4 +4,4 @@ def shipping(subtotal):
+     return 0 if subtotal &gt;= 100 else 8
+ 
+ def total(subtotal):
+-    return subtotal + shipping(subtotal)
++    return shipping(subtotal) + subtotal
+</pre>
+        <label>判断 <select required><option value="">请选择</option><option>PASS</option>
+        <option>BLOCK</option><option>需讨论</option></select></label>
+        <label>理由 <input required pattern=".*\S.*" placeholder="请说明触发输入、测试要求或证据问题"></label>
+        </article>
+<footer><output></output><button>导出本人复核记录</button></footer></form>
+<script>
+const form=document.querySelector("form"), cards=[...document.querySelectorAll("article")];
+function progress(){
+ document.querySelector("output").textContent="已填写 "+cards.filter(c=>c.querySelector("select").value&&c.querySelector("input").value.trim()).length+" / "+cards.length;
+}
+form.addEventListener("input",progress);progress();
+form.addEventListener("submit",event=>{
+ event.preventDefault();
+ const role=document.querySelector("#role").value;
+ const result={role,reviewer:document.querySelector("#person").value.trim(),submitted_at:new Date().toISOString(),
+ decisions:cards.map(c=>({case_id:c.dataset.case,head_sha:c.dataset.sha,decision:c.querySelector("select").value,reason:c.querySelector("input").value.trim()}))};
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:"application/json"}));
+ link.download="peer-"+role+".json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+});
+</script></html>
